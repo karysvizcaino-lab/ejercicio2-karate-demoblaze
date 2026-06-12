@@ -1,0 +1,32 @@
+========================================================================
+CONCLUSIONES Y HALLAZGOS EJERCICIO 2 - DEMOBLAZE CON KARATE SERVICIOS REST
+========================================================================
+
+Tras el diseño, ejecución y análisis de las pruebas automatizadas sobre la API de
+Demoblaze, se documentan las siguientes conclusiones de QA:
+
+------------------------------------------------------------------------
+1. COMPORTAMIENTO EXITOSO:
+------------------------------------------------------------------------
+   - El escenario de registro de un usuario nuevo
+     (Caso 1) responde correctamente.
+   - El escenario de inicio de sesión exitoso
+     (Caso 3) valida de forma efectiva la persistencia de datos
+     y el flujo de autenticación.
+
+------------------------------------------------------------------------
+2. HALLAZGOS TÉCNICOS Y CONTROL DE EXCEPCIONES:
+------------------------------------------------------------------------
+   - Particularidad de la API: Se identificó que los endpoints de Demoblaze (/signup y /login)
+     responden consistentemente con un código de estado HTTP 200 OK.
+   - Gestión de Errores: Dado que el sistema no altera el estatus HTTP para denegar accesos,
+     el control y la aserción de fallos responde con el mensaje correspondiente (response.errorMessage).
+   - Caso 4 (Validación de Mensaje): Al intentar ingresar con un usuario aleatorio no registrado,
+     se determinó que la API devuelve la cadena "User does not exist." en lugar del genérico "Wrong password.".
+
+------------------------------------------------------------------------
+EN CONCLUSION:
+------------------------------------------------------------------------
+Karate Framework demostró ser una herramienta sumamente eficiente para probar servicios REST
+de forma ágil. Su principal ventaja es que permite interactuar con la API y validar los resultados
+de manera directa usando palabras clave simples.
